@@ -1,5 +1,5 @@
 // Service Worker: Offline-Hülle + Push-Nachrichten
-const CACHE = 'signals-v7';
+const CACHE = 'signals-v8';
 const SHELL = ['./', './index.html', './app.js', './shared.js', './sizing.js', './perf.js', './sim.js', './depot.js', './rueckblick.html', './rueckblick.js', './crypt.js', './terminal.html', './terminal.js', './terminal.css', './styles.css', './config.js', './manifest.webmanifest', './icons/icon-192.png'];
 
 self.addEventListener('install', (e) => {
