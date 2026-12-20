@@ -56,8 +56,7 @@ async function setApproval(id, patch) {
       const approvals = fresh.data || {};
       approvals[id] = { ...(approvals[id] || {}), ...patch, at: new Date().toISOString() };
       if (patch.status === 'pending') delete approvals[id].status;
-      const sig = state.signals.find((s) => s.id === id);
-      state.approvalsSha = await ghPut('approvals.json', approvals, fresh.sha, `${patch.status || 'Notiz'}: ${sig?.symbol || id}`);
+      state.approvalsSha = await ghPut('approvals.json', approvals, fresh.sha, 'Freigabe aktualisiert');
       state.approvals = approvals;
       render();
       return toast(patch.status === 'approved' ? 'Freigegeben – Push geht gleich raus' : 'Gespeichert');

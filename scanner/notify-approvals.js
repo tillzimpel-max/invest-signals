@@ -1,5 +1,6 @@
 // Läuft automatisch, wenn du in der App etwas freigibst (Commit auf docs/data/approvals.json).
 // Vergleicht mit dem vorherigen Stand und schickt Freigaben per Push an die Leser.
+import './quiet.js';
 import { execSync } from 'node:child_process';
 import { readJson, decode } from './store.js';
 import { sendTo, isAdmin, wantsApproved } from './push.js';

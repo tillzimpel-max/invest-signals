@@ -149,7 +149,7 @@ async function setApproval(id, status) {
       const fresh = await ghGet('approvals.json');
       const a = fresh.data || {};
       a[id] = { ...(a[id] || {}), status, at: new Date().toISOString() };
-      await ghPut('approvals.json', a, fresh.sha, `${status}: ${id}`);
+      await ghPut('approvals.json', a, fresh.sha, 'Freigabe aktualisiert');
       state.approvals = a; renderSignals(); renderTape(); select(state.selected, true);
       return toast(status === 'approved' ? 'Freigegeben – Push geht raus' : 'Gespeichert');
     } catch (e) {

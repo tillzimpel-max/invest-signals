@@ -2,6 +2,7 @@
 //   node scanner/run.js            -> normaler Scan
 //   node scanner/run.js overview   -> Tagesausblick + Scan
 //   DRY_RUN=1 node scanner/run.js  -> nichts speichern, nichts pushen, nur Ausgabe
+import './quiet.js';
 import { BASE_WATCHLIST, SCREENERS, MARKET_OVERVIEW } from './universe.js';
 import { screenerSymbols, quotes, dailyHistory, fundamentals, news, dilutionFilings, mapLimit } from './data.js';
 import { buildContext, findSetups, enrich } from './strategies.js';

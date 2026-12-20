@@ -150,6 +150,9 @@ npm run serve         # App lokal ansehen → http://localhost:5173/?demo=1&admi
 - Beim ersten Öffnen fragt die App (Feed und Terminal) nach dem Passwort. Danach merkt sich das Gerät den Schlüssel.
 - **Jemanden aussperren:** Secret `DATA_PASSWORD_OLD` = altes Passwort, `DATA_PASSWORD` = neues Passwort →
   **Actions → Passwort wechseln → Run workflow**. Alle Geräte fragen danach neu, und nur wer das neue Passwort hat, kommt rein.
+- Weil das Repo öffentlich ist, sind auch die Logs unter **Actions** öffentlich. Darum schreibt der Scanner dort keine Symbole,
+  Signale oder Fehlerdetails hin (`scanner/quiet.js`). Zum Fehlersuchen lokal `npm run dry` benutzen.
+- Commit-Nachrichten verraten nichts („Freigabe aktualisiert“, „Neue Signale <Datum>“).
 - Ehrlich: Wer das alte Passwort kennt, kann ältere Stände aus der Git-Historie weiterhin lesen, nur alles Neue nicht mehr.
   Das Passwort sollte lang sein, weil die verschlüsselten Dateien öffentlich herunterladbar sind.
 
