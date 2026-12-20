@@ -2,7 +2,7 @@
 
 Private App für Trading-Ideen mit Freigabe: Der Scanner sucht werktags mehrmals täglich Einstiege
 (Swing-Trades, Ausbrüche, Shorts, Runner und Penny Stocks). Du gibst sie frei, und die eingeladenen Leser
-sieht alles mit dem Vermerk **„✅ Approved by Till“**, **„❌ Nicht approved“** oder **„⏳ Noch nicht geprüft“**.
+sehen alles mit dem Vermerk **„✅ Approved by Till“**, **„❌ Nicht approved“** oder **„⏳ Noch nicht geprüft“**.
 Push-Nachrichten kommen aufs iPhone und den Mac.
 
 **Alles kostenlos, nur ein Konto nötig: GitHub.**
