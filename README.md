@@ -1,7 +1,7 @@
 # Invest Signals
 
 Private App für Trading-Ideen mit Freigabe: Der Scanner sucht werktags mehrmals täglich Einstiege
-(Swing-Trades, Ausbrüche, Shorts, Runner und Penny Stocks). Du gibst sie frei, und deine Freundin
+(Swing-Trades, Ausbrüche, Shorts, Runner und Penny Stocks). Du gibst sie frei, und die eingeladenen Leser
 sieht alles mit dem Vermerk **„✅ Approved by Till“**, **„❌ Nicht approved“** oder **„⏳ Noch nicht geprüft“**.
 Push-Nachrichten kommen aufs iPhone und den Mac.
 
@@ -78,12 +78,12 @@ Das Token bleibt nur auf deinem Gerät, auf iPhone und Mac jeweils einmal eintra
 ### 6. Push auf den iPhones aktivieren
 1. App-Adresse in **Safari** öffnen → **Teilen → Zum Home-Bildschirm** (iOS 16.4 oder neuer).
 2. App über das Icon öffnen → ⚙︎ → Name eintragen → **Push aktivieren** → erlauben.
-3. Den angezeigten Code kopieren (deine Freundin schickt dir ihren per WhatsApp).
+3. Den angezeigten Code kopieren (die anderen schicken dir ihren).
 4. Alle Codes ins Secret `PUSH_SUBSCRIPTIONS` als Liste eintragen:
    ```json
    [
      {"name":"Till","role":"admin","mode":"all","subscription":{...}},
-     {"name":"Lisa","role":"reader","mode":"all","subscription":{...}}
+     {"name":"Leser","role":"reader","mode":"all","subscription":{...}}
    ]
    ```
    `mode`: `all` = jedes Signal, `approved` = nur Freigaben + Tagesausblick, `off` = keine Pushes.
@@ -129,7 +129,7 @@ breitem Spread, wenig Umsatz, Kapitalerhöhungs-Filings bei der SEC, anstehenden
 und Shorts auf Small Caps (bei Trade Republic meist kein Hebelprodukt verfügbar).
 
 **Freigabe:** In der App auf ✅ / ❌ tippen, optional 💬 Notiz. Das wird als Commit gespeichert, und
-`notify.yml` schickt deiner Freundin automatisch „✅ Approved by Till“ per Push (dauert ca. 30–60 Sekunden).
+`notify.yml` schickt den Lesern automatisch „✅ Approved by Till“ per Push (dauert ca. 30–60 Sekunden).
 
 **Bilanz / Trefferquote:** Bei jedem Scan prüft der Scanner alte Signale mit Stundenkerzen nach: zuerst Ziel 1 (Treffer) oder zuerst Stop?
 Ergebnis steht in `docs/data/performance.json` (ein Jahr lang). In der App oben „📊 Trefferquote“ bzw. Filter **📊 Bilanz**:

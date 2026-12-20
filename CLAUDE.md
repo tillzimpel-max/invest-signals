@@ -1,6 +1,6 @@
 # CLAUDE.md – Projektkontext für Claude Code
 
-Private Trading-Signal-App für 2 Personen (Till = Admin, Freundin = Leserin). Sprache in UI und Texten: **Deutsch**.
+Private Trading-Signal-App für wenige Personen (ein Admin, eingeladene Leser). Sprache in UI und Texten: **Deutsch**.
 Gehandelt wird über **Trade Republic** (Aktien, ETFs, Krypto, Knock-outs). Fokus: Swing-Trades über Stunden bis Tage,
 dazu Penny Stocks und frühe Runner. Echtzeit ist nicht nötig.
 
