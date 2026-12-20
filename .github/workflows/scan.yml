@@ -1,0 +1,91 @@
+name: Scanner
+
+on:
+  schedule:
+    # GitHub-Cron kennt nur UTC. Deshalb steht jede Zeit doppelt da (Sommer- und Winterzeit),
+    # und der Job "zeit" lässt nur den Lauf durch, der zur aktuellen Berliner Zeit passt.
+    # Winterzeit (Berlin = UTC+1)
+    - cron: '40 7 * * 1-5'   # 08:40 Berlin – Tagesausblick + Scan
+    - cron: '10 12 * * 1-5'  # 13:10 Berlin – Mittag / US-Vorbörse
+    - cron: '50 14 * * 1-5'  # 15:50 Berlin – kurz nach US-Eröffnung
+    - cron: '35 17 * * 1-5'  # 18:35 Berlin
+    - cron: '40 20 * * 1-5'  # 21:40 Berlin – vor US-Schluss
+    # Sommerzeit (Berlin = UTC+2)
+    - cron: '40 6 * * 1-5'   # 08:40 Berlin – Tagesausblick + Scan
+    - cron: '10 11 * * 1-5'  # 13:10 Berlin
+    - cron: '50 13 * * 1-5'  # 15:50 Berlin
+    - cron: '35 16 * * 1-5'  # 18:35 Berlin
+    - cron: '40 19 * * 1-5'  # 21:40 Berlin
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'scan oder overview'
+        default: 'scan'
+
+permissions:
+  contents: write
+
+jobs:
+  zeit:
+    # Prüft, ob dieser Cron-Eintrag zur aktuellen Berliner Zeitzone (Sommer/Winter) gehört.
+    # Verglichen wird der UTC-Versatz, nicht die Uhrzeit – so stören verspätete GitHub-Läufe nicht.
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+      mode: ${{ steps.check.outputs.mode }}
+    steps:
+      - id: check
+        env:
+          SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+        run: |
+          OFFSET=$(TZ=Europe/Berlin date +%z)
+          MODE="${INPUT_MODE:-scan}"
+          RUN=true
+          case "$SCHEDULE" in
+            "") ;;  # manuell gestartet
+            "40 7 * * 1-5")  [ "$OFFSET" = "+0100" ] || RUN=false; MODE=overview ;;
+            "40 6 * * 1-5")  [ "$OFFSET" = "+0200" ] || RUN=false; MODE=overview ;;
+            "10 12 * * 1-5"|"50 14 * * 1-5"|"35 17 * * 1-5"|"40 20 * * 1-5")
+              [ "$OFFSET" = "+0100" ] || RUN=false ;;
+            *) [ "$OFFSET" = "+0200" ] || RUN=false ;;
+          esac
+          echo "Berlin $OFFSET, Cron '$SCHEDULE' → run=$RUN mode=$MODE"
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+  scan:
+    needs: zeit
+    if: needs.zeit.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: data-write
+      cancel-in-progress: false
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Scanner laufen lassen
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          PUSH_SUBSCRIPTIONS: ${{ secrets.PUSH_SUBSCRIPTIONS }}
+          DATA_PASSWORD: ${{ secrets.DATA_PASSWORD }}
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
+          MODE: ${{ needs.zeit.outputs.mode }}
+        run: node scanner/run.js "$MODE"
+      - name: Ergebnisse speichern
+        run: |
+          git config user.name "signals-bot"
+          git config user.email "signals-bot@users.noreply.github.com"
+          git add docs/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Neue Signale $(date -u +%F_%H:%M)"
+          git pull --rebase
+          git push

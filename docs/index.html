@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f5f5f5" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#2d3142" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Signals">
+  <title>Invest Signals</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <h1>Invest Signals</h1>
+      <div class="sub" id="sub">Lädt …</div>
+    </div>
+    <div class="top-actions">
+      <button class="icon-btn" id="open-calc" aria-label="Positionsgrößen-Rechner" title="Wie viel kaufen?">🧮</button>
+      <a class="icon-btn" href="rueckblick.html" aria-label="Wochenrückblick Depot" title="Wochenrückblick">💶</a>
+      <a class="icon-btn" href="terminal.html" aria-label="Terminal-Ansicht" title="Terminal-Ansicht">▦</a>
+      <button class="icon-btn" id="refresh" aria-label="Aktualisieren">↻</button>
+      <button class="icon-btn" id="open-settings" aria-label="Einstellungen">⚙︎</button>
+    </div>
+  </header>
+
+  <div id="install-hint" class="hint" hidden>
+    📲 Für Push-Nachrichten: in Safari unten auf <b>Teilen</b> → <b>Zum Home-Bildschirm</b>, dann die App über das Icon öffnen.
+  </div>
+
+  <nav class="filters" id="filters">
+    <button data-f="all" class="active">Alle</button>
+    <button data-f="approved">✅ Approved</button>
+    <button data-f="pending">Offen</button>
+    <button data-f="long">Long</button>
+    <button data-f="short">Short</button>
+    <button data-f="spec">Runner/Penny</button>
+    <button data-f="perf">📊 Bilanz</button>
+  </nav>
+
+  <main id="feed"></main>
+
+  <footer class="disclaimer">
+    Automatisch erzeugte Hinweise aus öffentlichen Kursdaten – keine Anlageberatung. Daten können verzögert oder fehlerhaft sein.
+    Hebelprodukte (Knock-outs) können schnell zum Totalverlust führen. Jede Entscheidung selbst prüfen.
+  </footer>
+
+  <dialog id="settings">
+    <form method="dialog" class="sheet">
+      <div class="sheet-head">
+        <h2>Einstellungen</h2>
+        <button class="icon-btn" value="close" aria-label="Schließen">✕</button>
+      </div>
+
+      <section>
+        <h3>🔔 Push-Nachrichten</h3>
+        <p class="muted" id="push-state"></p>
+        <label>Dein Name <input id="push-name" placeholder="z. B. Lisa"></label>
+        <label>Benachrichtigen bei
+          <select id="push-mode">
+            <option value="all">jedem neuen Signal</option>
+            <option value="approved">nur Freigaben + Tagesausblick</option>
+          </select>
+        </label>
+        <button type="button" class="btn primary" id="push-enable">Push aktivieren</button>
+        <div id="push-code-wrap" hidden>
+          <p class="muted">Diesen Code an den Admin schicken (WhatsApp o. ä.). Er trägt ihn einmalig bei GitHub ein.</p>
+          <textarea id="push-code" readonly rows="5"></textarea>
+          <button type="button" class="btn" id="push-copy">Code kopieren</button>
+        </div>
+      </section>
+
+      <section>
+        <h3>🔑 Admin</h3>
+        <div id="admin-off">
+          <p class="muted">Zum Freigeben: GitHub-Token mit Schreibrecht auf dieses Repo eintragen (bleibt nur auf diesem Gerät).</p>
+          <input id="admin-token" type="password" autocomplete="off" placeholder="github_pat_…">
+          <button type="button" class="btn primary" id="admin-login">Admin-Modus aktivieren</button>
+        </div>
+        <div id="admin-on" hidden>
+          <p class="muted">Admin-Modus aktiv auf diesem Gerät.</p>
+          <h4>Eigene Watchlist</h4>
+          <div class="row">
+            <input id="watch-add" placeholder="Ticker, z. B. NVDA oder RHM.DE" autocapitalize="characters">
+            <button type="button" class="btn" id="watch-add-btn">+</button>
+          </div>
+          <div id="watch-list" class="chips"></div>
+          <button type="button" class="btn danger" id="admin-logout">Admin-Modus beenden</button>
+        </div>
+      </section>
+    </form>
+  </dialog>
+
+  <dialog id="calc">
+    <form method="dialog" class="sheet" id="calc-form" novalidate>
+      <div class="sheet-head">
+        <h2>🧮 Wie viel kaufen?</h2>
+        <button class="icon-btn" value="close" aria-label="Schließen">✕</button>
+      </div>
+      <p class="muted" id="calc-for">Rechnet aus, wie viele Stück du kaufen kannst, damit du beim Stop nicht mehr als deinen Wunschbetrag verlierst.</p>
+
+      <div class="calc-fields">
+        <label>Einstieg (Kaufkurs) in €
+          <input id="calc-entry" inputmode="decimal" autocomplete="off" placeholder="z. B. 92,50">
+        </label>
+        <label>Stop in €
+          <input id="calc-stop" inputmode="decimal" autocomplete="off" placeholder="z. B. 87,00">
+          <small>Ab diesem Kurs verkaufst du, um größeren Verlust zu vermeiden.</small>
+        </label>
+        <label>Höchstens verlieren (€)
+          <input id="calc-risk" inputmode="decimal" autocomplete="off" placeholder="z. B. 50">
+          <small>Faustregel: 1 % deines Depots pro Trade.</small>
+        </label>
+        <label>Depotgröße in € <span class="opt">(optional)</span>
+          <input id="calc-account" inputmode="decimal" autocomplete="off" placeholder="z. B. 5000">
+          <small id="calc-onepct"></small>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" id="calc-fees" checked> 1 € Ordergebühr für Kauf und Verkauf einrechnen (Trade Republic)</label>
+      <label class="check"><input type="checkbox" id="calc-frac"> Bruchstücke erlauben (z. B. bei Krypto oder Kauf nach Betrag)</label>
+
+      <div id="calc-out" class="calc-out" aria-live="polite"></div>
+      <p class="muted calc-fine">Der Stop schützt nicht immer genau: Bei Kurslücken (z. B. über Nacht) kann der Verlust größer werden. Keine Anlageberatung.</p>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

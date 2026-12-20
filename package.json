@@ -1,0 +1,21 @@
+{
+  "name": "invest-signals",
+  "version": "1.0.0",
+  "description": "Private Trading-Signale mit Freigabe – PWA + GitHub Actions",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "scan": "node scanner/run.js",
+    "overview": "node scanner/run.js overview",
+    "dry": "DRY_RUN=1 node scanner/run.js overview",
+    "vapid": "node scripts/gen-vapid.js",
+    "demo": "node scripts/make-demo.js",
+    "rekey": "node scripts/rekey.js",
+    "serve": "npx --yes serve docs -l 5173"
+  },
+  "type": "module",
+  "dependencies": {
+    "web-push": "^4.0.0",
+    "yahoo-finance2": "^4.0.6"
+  },
+  "private": "true"
+}

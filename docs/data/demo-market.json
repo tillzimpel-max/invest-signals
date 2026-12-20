@@ -1,0 +1,99 @@
+{
+  "updatedAt": "2026-12-20T15:33:47.008Z",
+  "eurusd": 1.08,
+  "mood": "normal",
+  "overview": [
+    {
+      "name": "S&P 500",
+      "changePct": 0.4
+    },
+    {
+      "name": "Nasdaq",
+      "changePct": 0.7
+    },
+    {
+      "name": "DAX",
+      "changePct": -0.2
+    },
+    {
+      "name": "Nasdaq-Future",
+      "changePct": 0.3
+    },
+    {
+      "name": "VIX (Angst-Index)",
+      "changePct": -3.1
+    },
+    {
+      "name": "Bitcoin",
+      "changePct": 1.8
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp",
+      "currency": "USD",
+      "price": 100,
+      "priceEur": 92.59259259259258,
+      "changePct": -1.8498361383014306,
+      "relVol": null,
+      "rsi": 58.15405764257878,
+      "trend": "aufwärts"
+    },
+    {
+      "symbol": "PLTR",
+      "name": "Palantir Technologies",
+      "currency": "USD",
+      "price": 50,
+      "priceEur": 46.29629629629629,
+      "changePct": 2.338642662114654,
+      "relVol": null,
+      "rsi": 64.93050033770453,
+      "trend": "aufwärts"
+    },
+    {
+      "symbol": "TSLA",
+      "name": "Tesla Inc",
+      "currency": "USD",
+      "price": 250,
+      "priceEur": 231.48148148148147,
+      "changePct": 0.1221490218066057,
+      "relVol": null,
+      "rsi": 47.33984602746279,
+      "trend": "aufwärts"
+    },
+    {
+      "symbol": "AMD",
+      "name": "Advanced Micro Devices",
+      "currency": "USD",
+      "price": 120,
+      "priceEur": 111.1111111111111,
+      "changePct": -0.28543294818582643,
+      "relVol": null,
+      "rsi": 62.819828368632955,
+      "trend": "aufwärts"
+    },
+    {
+      "symbol": "SAP.DE",
+      "name": "SAP SE",
+      "currency": "EUR",
+      "price": 220,
+      "priceEur": 220,
+      "changePct": 0.3337007675072057,
+      "relVol": null,
+      "rsi": 34.79542093155334,
+      "trend": "abwärts"
+    },
+    {
+      "symbol": "BTC-USD",
+      "name": "Bitcoin",
+      "currency": "USD",
+      "price": 60000,
+      "priceEur": 55555.555555555555,
+      "changePct": 0.3680966488564641,
+      "relVol": null,
+      "rsi": 54.62857706541104,
+      "trend": "aufwärts"
+    }
+  ]
+}

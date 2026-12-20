@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "salt": "aiLF5csPG3lColpf5psKkQ==",
+  "iter": 310000,
+  "check": {
+    "enc": 1,
+    "iv": "uLMwWUrRTBRGNX2R",
+    "data": "RVDUOfmQWtPqQGUTmuemD/QmQNytOvYJfbRiCIeRkPlIOu0="
+  }
+}

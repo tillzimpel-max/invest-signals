@@ -1,0 +1,931 @@
+{
+  "signals": [
+    {
+      "id": "overview-demo",
+      "type": "overview",
+      "createdAt": "2026-12-20T15:25:47.008Z",
+      "title": "☀️ Tagesausblick (Demo)",
+      "mood": "normal",
+      "rows": [
+        {
+          "name": "S&P 500",
+          "changePct": 0.4
+        },
+        {
+          "name": "Nasdaq",
+          "changePct": 0.7
+        },
+        {
+          "name": "DAX",
+          "changePct": -0.2
+        },
+        {
+          "name": "Nasdaq-Future",
+          "changePct": 0.3
+        },
+        {
+          "name": "VIX (Angst-Index)",
+          "changePct": -3.1
+        },
+        {
+          "name": "Bitcoin",
+          "changePct": 1.8
+        }
+      ]
+    },
+    {
+      "type": "signal",
+      "currency": "USD",
+      "priceEur": 92.59259259259258,
+      "id": "demo-NVDA",
+      "createdAt": "2026-12-20T15:00:47.008Z",
+      "symbol": "NVDA",
+      "name": "NVIDIA Corp",
+      "exchange": "NasdaqGS",
+      "category": "swing",
+      "strategy": "trend-pullback",
+      "label": "Rücksetzer im Aufwärtstrend",
+      "direction": "long",
+      "timeframe": "Swing (mehrere Tage)",
+      "score": 72,
+      "riskLevel": "mittel",
+      "price": 100,
+      "changePct": -1.2,
+      "bid": 99.98,
+      "ask": 100.02,
+      "spreadPct": 0.04,
+      "relVol": 1.1,
+      "rsi": 44,
+      "stop": 94,
+      "target1": 109,
+      "target2": 118,
+      "crv": 1.5,
+      "leverage": {
+        "type": "Knock-out Call (Long)",
+        "ko": 92,
+        "leverage": 12.5
+      },
+      "analystTarget": 125,
+      "analystUpside": 25,
+      "analystCount": 50,
+      "reasons": [
+        "Langfristiger Aufwärtstrend (Kurs über 200-Tage-Linie, 50er über 200er)",
+        "Rücksetzer an die 50-Tage-Linie – klassische Unterstützung",
+        "RSI 44: abgekühlt, nicht überkauft"
+      ],
+      "flags": [],
+      "news": [
+        {
+          "title": "Beispiel-News (Demo)",
+          "publisher": "Demo",
+          "link": "https://finance.yahoo.com/",
+          "time": "2026-12-20T10:45:47.008Z"
+        }
+      ],
+      "title": "🟢 LONG NVDA · Rücksetzer im Aufwärtstrend",
+      "summary": "Kurs 100,00 $ (~92,59 €) · Stop 94,00 · Ziel 109,00 · CRV 1,5",
+      "tradeRepublic": {
+        "status": "ja",
+        "text": "US-Aktie an Nasdaq/NYSE – bei Trade Republic in der Regel handelbar (LS Exchange, in €)"
+      },
+      "sim": {
+        "hist": {
+          "n": 9,
+          "ziel": 6,
+          "stop": 2,
+          "abgelaufen": 1,
+          "since": "2024-12-02",
+          "hitRate": 75,
+          "avgPct": 3.8,
+          "medianDays": 5
+        },
+        "mc": {
+          "paths": 2000,
+          "horizon": 10,
+          "basisDays": 250,
+          "pZiel1": 31,
+          "pZiel2": 5,
+          "pStop": 46,
+          "pOffen": 23,
+          "medianDaysZiel1": 5,
+          "cone": [
+            [
+              96.6433,
+              97.857,
+              99.9246,
+              102.0477,
+              103.7827
+            ],
+            [
+              95.4186,
+              97.4881,
+              99.947,
+              102.5571,
+              104.9654
+            ],
+            [
+              94.5658,
+              96.8991,
+              99.9152,
+              103.18,
+              106.1833
+            ],
+            [
+              93.8769,
+              96.5224,
+              100.0479,
+              103.6309,
+              106.8037
+            ],
+            [
+              93.4064,
+              96.3361,
+              99.9235,
+              104.2295,
+              107.8261
+            ],
+            [
+              92.5015,
+              96.0683,
+              100.1001,
+              104.7084,
+              108.5153
+            ],
+            [
+              91.9732,
+              95.6518,
+              100.3792,
+              104.7383,
+              109.3362
+            ],
+            [
+              91.4792,
+              95.6779,
+              100.1333,
+              104.8752,
+              109.6972
+            ],
+            [
+              91.0873,
+              95.2401,
+              100.018,
+              105.3644,
+              110.8344
+            ],
+            [
+              90.9536,
+              95.1165,
+              100.1428,
+              105.5575,
+              111.4485
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "type": "signal",
+      "currency": "USD",
+      "priceEur": 46.29629629629629,
+      "id": "demo-PLTR",
+      "createdAt": "2026-12-20T13:45:47.008Z",
+      "symbol": "PLTR",
+      "name": "Palantir Technologies",
+      "exchange": "NasdaqGS",
+      "category": "swing",
+      "strategy": "breakout",
+      "label": "Ausbruch über 20-Tage-Hoch",
+      "direction": "long",
+      "timeframe": "Swing (Tage bis 2 Wochen)",
+      "score": 68,
+      "riskLevel": "mittel",
+      "price": 50,
+      "changePct": 4.3,
+      "bid": 49.99,
+      "ask": 50.01,
+      "spreadPct": 0.04,
+      "relVol": 2.4,
+      "rsi": 66,
+      "stop": 46.5,
+      "target1": 55.25,
+      "target2": 60.5,
+      "crv": 1.5,
+      "leverage": {
+        "type": "Knock-out Call (Long)",
+        "ko": 45.4,
+        "leverage": 10.9
+      },
+      "reasons": [
+        "Schlusskurs über dem 20-Tage-Hoch (48,90)",
+        "Volumen 2,4× über Durchschnitt – Ausbruch mit Kraft"
+      ],
+      "flags": [
+        "Quartalszahlen in 4 Tag(en) – Kurslücken-Risiko"
+      ],
+      "news": [],
+      "title": "🟢 LONG PLTR · Ausbruch über 20-Tage-Hoch",
+      "summary": "Kurs 50,00 $ (~46,30 €) · Stop 46,50 · Ziel 55,25 · CRV 1,5 · ⚠️ 1 Warnung(en)",
+      "tradeRepublic": {
+        "status": "ja",
+        "text": "US-Aktie an Nasdaq/NYSE – bei Trade Republic in der Regel handelbar (LS Exchange, in €)"
+      },
+      "sim": {
+        "hist": {
+          "n": 6,
+          "ziel": 3,
+          "stop": 2,
+          "abgelaufen": 1,
+          "since": "2025-01-13",
+          "hitRate": 60,
+          "avgPct": 2.1,
+          "medianDays": 4
+        },
+        "mc": {
+          "paths": 2000,
+          "horizon": 10,
+          "basisDays": 250,
+          "pZiel1": 36,
+          "pZiel2": 8,
+          "pStop": 54,
+          "pOffen": 10,
+          "medianDaysZiel1": 4,
+          "cone": [
+            [
+              47.6785,
+              48.4033,
+              50.0689,
+              51.6568,
+              52.4403
+            ],
+            [
+              46.4332,
+              48.1763,
+              50.1097,
+              51.915,
+              53.4566
+            ],
+            [
+              46.0242,
+              47.8935,
+              49.8875,
+              52.1795,
+              54.1707
+            ],
+            [
+              45.711,
+              47.5829,
+              50.0231,
+              52.5267,
+              54.8576
+            ],
+            [
+              45.1267,
+              47.4584,
+              50.0532,
+              52.7255,
+              55.3043
+            ],
+            [
+              44.7688,
+              47.1011,
+              50.0762,
+              53.0515,
+              55.7427
+            ],
+            [
+              44.0752,
+              46.9969,
+              50.0103,
+              53.2534,
+              56.2772
+            ],
+            [
+              43.8219,
+              46.6443,
+              49.9476,
+              53.503,
+              56.8838
+            ],
+            [
+              43.3645,
+              46.3667,
+              49.8808,
+              53.6075,
+              57.0469
+            ],
+            [
+              43.029,
+              46.1551,
+              49.9142,
+              53.7658,
+              57.4561
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "type": "signal",
+      "currency": "USD",
+      "priceEur": 2.222222222222222,
+      "id": "demo-ABCD",
+      "createdAt": "2026-12-20T12:25:47.008Z",
+      "symbol": "ABCD",
+      "name": "Beispiel Biotech Inc",
+      "exchange": "NasdaqCM",
+      "category": "runner",
+      "strategy": "runner",
+      "label": "Früher Runner-Kandidat",
+      "direction": "long",
+      "timeframe": "Intraday bis wenige Tage",
+      "score": 61,
+      "riskLevel": "sehr hoch",
+      "price": 2.4,
+      "changePct": 38,
+      "bid": 2.38,
+      "ask": 2.43,
+      "spreadPct": 2.1,
+      "relVol": 7.5,
+      "rsi": 81,
+      "stop": 2.11,
+      "target1": 2.88,
+      "target2": 3.6,
+      "crv": 1.7,
+      "leverage": null,
+      "reasons": [
+        "+38 % heute bei 7,5× Volumen",
+        "Small Cap – kann stark weiterlaufen, aber genauso schnell abstürzen"
+      ],
+      "flags": [
+        "Penny Stock (< 5 $) – extrem schwankungsanfällig",
+        "Spread 2,1 % – breit",
+        "Kapitalerhöhung/Verwässerung möglich: S-3 (Demo)"
+      ],
+      "news": [],
+      "title": "🟢 LONG ABCD · Früher Runner-Kandidat",
+      "summary": "Kurs 2,40 $ (~2,22 €) · Stop 2,11 · Ziel 2,88 · CRV 1,7 · ⚠️ 3 Warnung(en)",
+      "tradeRepublic": {
+        "status": "unklar",
+        "text": "Sehr kleiner Wert (< 50 Mio. $) – nicht sicher bei Trade Republic"
+      },
+      "sim": {
+        "hist": {
+          "n": 2,
+          "ziel": 0,
+          "stop": 2,
+          "abgelaufen": 0,
+          "since": "2025-06-10",
+          "hitRate": 0,
+          "avgPct": -11.5,
+          "medianDays": 1
+        },
+        "mc": {
+          "paths": 2000,
+          "horizon": 2,
+          "basisDays": 250,
+          "pZiel1": 33,
+          "pZiel2": 1,
+          "pStop": 50,
+          "pOffen": 17,
+          "medianDaysZiel1": 1,
+          "cone": [
+            [
+              2.0066,
+              2.1857,
+              2.3872,
+              2.6805,
+              2.8223
+            ],
+            [
+              1.8929,
+              2.117,
+              2.3767,
+              2.6939,
+              3.0168
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "type": "signal",
+      "currency": "USD",
+      "priceEur": 27.777777777777775,
+      "id": "demo-XYZ",
+      "createdAt": "2026-12-20T09:05:47.008Z",
+      "symbol": "XYZ",
+      "name": "Beispiel Retail Corp",
+      "exchange": "NYSE",
+      "category": "swing",
+      "strategy": "downtrend-rejection",
+      "label": "Abprall im Abwärtstrend (Short)",
+      "direction": "short",
+      "timeframe": "Swing (mehrere Tage)",
+      "score": 58,
+      "riskLevel": "hoch",
+      "price": 30,
+      "changePct": -2.1,
+      "bid": 29.99,
+      "ask": 30.02,
+      "spreadPct": 0.1,
+      "relVol": 1.3,
+      "rsi": 47,
+      "stop": 32.4,
+      "target1": 26.4,
+      "target2": 22.8,
+      "crv": 1.5,
+      "leverage": {
+        "type": "Knock-out Put (Short)",
+        "ko": 33.1,
+        "leverage": 9.7
+      },
+      "reasons": [
+        "Abwärtstrend (Kurs unter 200-Tage-Linie, 50er unter 200er)",
+        "Erholung an der 20-Tage-Linie abgewiesen"
+      ],
+      "flags": [],
+      "news": [],
+      "title": "🔴 SHORT XYZ · Abprall im Abwärtstrend (Short)",
+      "summary": "Kurs 30,00 $ (~27,78 €) · Stop 32,40 · Ziel 26,40 · CRV 1,5",
+      "tradeRepublic": {
+        "status": "ja",
+        "text": "Short nur über Knock-out Put / Short-Zertifikat – bei großen Werten meist vorhanden"
+      },
+      "sim": {
+        "hist": {
+          "n": 4,
+          "ziel": 2,
+          "stop": 1,
+          "abgelaufen": 1,
+          "since": "2025-03-03",
+          "hitRate": 67,
+          "avgPct": 2.9,
+          "medianDays": 6
+        },
+        "mc": {
+          "paths": 2000,
+          "horizon": 10,
+          "basisDays": 250,
+          "pZiel1": 5,
+          "pZiel2": 0,
+          "pStop": 46,
+          "pOffen": 48,
+          "medianDaysZiel1": 7,
+          "cone": [
+            [
+              29.0339,
+              29.467,
+              30.085,
+              30.7177,
+              31.1022
+            ],
+            [
+              28.7971,
+              29.3796,
+              30.0981,
+              30.8852,
+              31.5847
+            ],
+            [
+              28.5663,
+              29.3148,
+              30.1823,
+              31.0705,
+              31.8796
+            ],
+            [
+              28.3934,
+              29.2687,
+              30.2857,
+              31.2844,
+              32.2319
+            ],
+            [
+              28.286,
+              29.2101,
+              30.4479,
+              31.4934,
+              32.5503
+            ],
+            [
+              28.2491,
+              29.1895,
+              30.4557,
+              31.6733,
+              32.8188
+            ],
+            [
+              28.1192,
+              29.1717,
+              30.555,
+              31.9319,
+              33.0262
+            ],
+            [
+              28.1321,
+              29.1814,
+              30.5897,
+              32.0649,
+              33.4409
+            ],
+            [
+              27.9557,
+              29.1602,
+              30.6222,
+              32.1944,
+              33.5825
+            ],
+            [
+              27.9317,
+              29.1811,
+              30.6758,
+              32.37,
+              33.8582
+            ]
+          ]
+        }
+      }
+    }
+  ],
+  "approvals": {
+    "demo-NVDA": {
+      "status": "approved",
+      "note": "Sauberer Rücksetzer, Stop unbedingt setzen.",
+      "at": "2026-12-20T15:15:47.008Z"
+    },
+    "demo-ABCD": {
+      "status": "rejected",
+      "note": "Verwässerung droht – Finger weg.",
+      "at": "2026-12-20T13:15:47.008Z"
+    },
+    "demo-old-MSFT": {
+      "status": "approved",
+      "at": "2026-12-14T16:15:47.008Z"
+    },
+    "demo-old-AMD": {
+      "status": "approved",
+      "at": "2026-12-12T16:15:47.008Z"
+    },
+    "demo-old-META": {
+      "status": "approved",
+      "at": "2026-12-08T16:15:47.008Z"
+    },
+    "demo-old-COIN": {
+      "status": "approved",
+      "at": "2026-11-30T16:15:47.008Z"
+    },
+    "demo-old-RHM.DE": {
+      "status": "approved",
+      "at": "2026-11-28T16:15:47.008Z"
+    },
+    "demo-old-UBER": {
+      "status": "approved",
+      "at": "2026-11-26T16:15:47.008Z"
+    }
+  },
+  "watchlist": [
+    "RHM.DE",
+    "IONQ"
+  ],
+  "performance": {
+    "updatedAt": "2026-12-20T15:33:47.008Z",
+    "results": {
+      "demo-old-MSFT": {
+        "name": "MSFT",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-15T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 10.1,
+        "worstPct": -1,
+        "id": "demo-old-MSFT",
+        "symbol": "MSFT",
+        "strategy": "trend-pullback",
+        "label": "Rücksetzer im Aufwärtstrend",
+        "direction": "long",
+        "status": "ziel2",
+        "resultPct": 9.1,
+        "createdAt": "2026-12-14T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-AMD": {
+        "name": "AMD",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-13T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 7.2,
+        "worstPct": -1,
+        "id": "demo-old-AMD",
+        "symbol": "AMD",
+        "strategy": "breakout",
+        "label": "Ausbruch über 20-Tage-Hoch",
+        "direction": "long",
+        "status": "ziel1",
+        "resultPct": 6.2,
+        "createdAt": "2026-12-12T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-TSLA": {
+        "name": "TSLA",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-11T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 1,
+        "worstPct": -5.3,
+        "id": "demo-old-TSLA",
+        "symbol": "TSLA",
+        "strategy": "breakout",
+        "label": "Ausbruch über 20-Tage-Hoch",
+        "direction": "long",
+        "status": "stop",
+        "resultPct": -4.3,
+        "createdAt": "2026-12-10T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-META": {
+        "name": "META",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-09T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 6.4,
+        "worstPct": -1,
+        "id": "demo-old-META",
+        "symbol": "META",
+        "strategy": "trend-pullback",
+        "label": "Rücksetzer im Aufwärtstrend",
+        "direction": "long",
+        "status": "ziel1",
+        "resultPct": 5.4,
+        "createdAt": "2026-12-08T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-NKE": {
+        "name": "NKE",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-07T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 8,
+        "worstPct": -1,
+        "id": "demo-old-NKE",
+        "symbol": "NKE",
+        "strategy": "downtrend-rejection",
+        "label": "Abprall im Abwärtstrend (Short)",
+        "direction": "short",
+        "status": "ziel1",
+        "resultPct": 7,
+        "createdAt": "2026-12-06T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-INTC": {
+        "name": "INTC",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-05T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 1,
+        "worstPct": -4.9,
+        "id": "demo-old-INTC",
+        "symbol": "INTC",
+        "strategy": "breakdown",
+        "label": "Bruch des 20-Tage-Tiefs (Short)",
+        "direction": "short",
+        "status": "stop",
+        "resultPct": -3.9,
+        "createdAt": "2026-12-04T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-SOFI": {
+        "name": "SOFI",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-03T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 1,
+        "worstPct": -12.8,
+        "id": "demo-old-SOFI",
+        "symbol": "SOFI",
+        "strategy": "runner",
+        "label": "Früher Runner-Kandidat",
+        "direction": "long",
+        "status": "stop",
+        "resultPct": -11.8,
+        "createdAt": "2026-12-02T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-COIN": {
+        "name": "COIN",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-01T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 2.2,
+        "worstPct": -1,
+        "id": "demo-old-COIN",
+        "symbol": "COIN",
+        "strategy": "oversold-bounce",
+        "label": "Überverkauft – Rebound-Chance",
+        "direction": "long",
+        "status": "abgelaufen",
+        "resultPct": 1.2,
+        "createdAt": "2026-11-30T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-RHM.DE": {
+        "name": "RHM.DE",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-11-29T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 5.8,
+        "worstPct": -1,
+        "id": "demo-old-RHM.DE",
+        "symbol": "RHM.DE",
+        "strategy": "trend-pullback",
+        "label": "Rücksetzer im Aufwärtstrend",
+        "direction": "long",
+        "status": "ziel1",
+        "resultPct": 4.8,
+        "createdAt": "2026-11-28T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-old-UBER": {
+        "name": "UBER",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-11-27T15:45:47.008Z",
+        "t1At": null,
+        "bestPct": 1,
+        "worstPct": -4.1,
+        "id": "demo-old-UBER",
+        "symbol": "UBER",
+        "strategy": "oversold-bounce",
+        "label": "Überverkauft – Rebound-Chance",
+        "direction": "long",
+        "status": "stop",
+        "resultPct": -3.1,
+        "createdAt": "2026-11-26T15:45:47.008Z",
+        "price": 100,
+        "stop": 95,
+        "target1": 107.5,
+        "target2": 115
+      },
+      "demo-NVDA": {
+        "name": "NVIDIA Corp",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": false,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": null,
+        "t1At": null,
+        "bestPct": 2.4,
+        "worstPct": -1,
+        "id": "demo-NVDA",
+        "symbol": "NVDA",
+        "strategy": "trend-pullback",
+        "label": "Rücksetzer im Aufwärtstrend",
+        "direction": "long",
+        "createdAt": "2026-12-20T15:00:47.008Z",
+        "price": 100,
+        "stop": 94,
+        "target1": 109,
+        "target2": 118,
+        "status": "offen",
+        "resultPct": 1.4
+      },
+      "demo-PLTR": {
+        "name": "Palantir Technologies",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": false,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-20T15:40:47.008Z",
+        "t1At": null,
+        "bestPct": 11.5,
+        "worstPct": -1,
+        "id": "demo-PLTR",
+        "symbol": "PLTR",
+        "strategy": "breakout",
+        "label": "Ausbruch über 20-Tage-Hoch",
+        "direction": "long",
+        "createdAt": "2026-12-20T13:45:47.008Z",
+        "price": 50,
+        "stop": 46.5,
+        "target1": 55.25,
+        "target2": 60.5,
+        "status": "ziel1",
+        "resultPct": 10.5
+      },
+      "demo-ABCD": {
+        "name": "Beispiel Biotech Inc",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": true,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": "2026-12-20T15:40:47.008Z",
+        "t1At": null,
+        "bestPct": 1,
+        "worstPct": -13.1,
+        "id": "demo-ABCD",
+        "symbol": "ABCD",
+        "strategy": "runner",
+        "label": "Früher Runner-Kandidat",
+        "direction": "long",
+        "createdAt": "2026-12-20T12:25:47.008Z",
+        "price": 2.4,
+        "stop": 2.11,
+        "target1": 2.88,
+        "target2": 3.6,
+        "status": "stop",
+        "resultPct": -12.1
+      },
+      "demo-XYZ": {
+        "name": "Beispiel Retail Corp",
+        "category": "swing",
+        "currency": "USD",
+        "score": 60,
+        "done": false,
+        "checkedAt": "2026-12-20T15:33:47.008Z",
+        "hitAt": null,
+        "t1At": null,
+        "bestPct": 1,
+        "worstPct": -1.8,
+        "id": "demo-XYZ",
+        "symbol": "XYZ",
+        "strategy": "downtrend-rejection",
+        "label": "Abprall im Abwärtstrend (Short)",
+        "direction": "short",
+        "createdAt": "2026-12-20T09:05:47.008Z",
+        "price": 30,
+        "stop": 32.4,
+        "target1": 26.4,
+        "target2": 22.8,
+        "status": "offen",
+        "resultPct": -0.8
+      }
+    }
+  }
+}

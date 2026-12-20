@@ -1,0 +1,36 @@
+name: Passwort wechseln
+
+# So sperrst du jemanden aus:
+# 1. Secret DATA_PASSWORD_OLD = bisheriges Passwort, Secret DATA_PASSWORD = neues Passwort (mind. 12 Zeichen)
+# 2. Actions → Passwort wechseln → Run workflow
+# 3. Das neue Passwort nur noch an die Leute geben, die weiter Zugriff haben sollen.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: data-write
+  cancel-in-progress: false
+
+jobs:
+  rekey:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - env:
+          OLD_PASSWORD: ${{ secrets.DATA_PASSWORD_OLD }}
+          NEW_PASSWORD: ${{ secrets.DATA_PASSWORD }}
+        run: node scripts/rekey.js
+      - run: |
+          git config user.name "signals-bot"
+          git config user.email "signals-bot@users.noreply.github.com"
+          git add -A docs/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Daten neu verschlüsselt"
+          git push
